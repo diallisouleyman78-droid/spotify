@@ -90,7 +90,7 @@ const LibraryScreen: React.FC = () => {
             value={searchQuery}
             onChangeText={setSearchQuery}
           />
-        </TouchableOpacity>
+        </View>
         <TouchableOpacity style={styles.iconButton}>
           <Icon name="plus" size={24} color={theme.colors.textPrimary} />
         </TouchableOpacity>

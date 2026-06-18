@@ -46,21 +46,31 @@ const SignupScreen: React.FC = () => {
     setError('');
 
     try {
+      console.log('Attempting signup with:', email);
       const {data, error: signUpError} = await supabase.auth.signUp({
         email,
         password,
       });
 
-      if (signUpError) throw signUpError;
+      console.log('Signup response:', {data, signUpError});
+
+      if (signUpError) {
+        console.error('Sign up error:', signUpError);
+        throw signUpError;
+      }
 
       if (data.user) {
+        console.log('Signup successful, user:', data.user);
         // Navigate to main app
         navigation.reset({
           index: 0,
           routes: [{name: 'Main'}],
         });
+      } else {
+        setError('Signup failed: No user data returned');
       }
     } catch (err: any) {
+      console.error('Signup error:', err);
       setError(err.message || 'Signup failed');
     } finally {
       setLoading(false);

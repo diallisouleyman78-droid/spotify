@@ -36,21 +36,31 @@ const LoginScreen: React.FC = () => {
     setError('');
 
     try {
+      console.log('Attempting login with:', email);
       const {data, error: signInError} = await supabase.auth.signInWithPassword({
         email,
         password,
       });
 
-      if (signInError) throw signInError;
+      console.log('Login response:', {data, signInError});
+
+      if (signInError) {
+        console.error('Sign in error:', signInError);
+        throw signInError;
+      }
 
       if (data.user) {
+        console.log('Login successful, user:', data.user);
         // Navigate to main app
         navigation.reset({
           index: 0,
           routes: [{name: 'Main'}],
         });
+      } else {
+        setError('Login failed: No user data returned');
       }
     } catch (err: any) {
+      console.error('Login error:', err);
       setError(err.message || 'Login failed');
     } finally {
       setLoading(false);
